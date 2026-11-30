@@ -1,0 +1,33 @@
+{
+  "name": "marmos-startlight-plugin",
+  "version": "1.0.0",
+  "description": "Starlight plugin providing extra features required by Marmos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Juptune/marmos-starlight-plugin"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "author": "Bradley Chatha",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "@expressive-code/core": "^0.44.4"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
