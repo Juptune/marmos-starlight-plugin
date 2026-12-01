@@ -1,6 +1,6 @@
 {
-  "name": "marmos-startlight-plugin",
-  "version": "1.0.0",
+  "name": "@juptune/marmos-startlight-plugin",
+  "version": "1.0.1",
   "description": "Starlight plugin providing extra features required by Marmos",
   "repository": {
     "type": "git",

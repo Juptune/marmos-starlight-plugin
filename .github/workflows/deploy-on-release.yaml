@@ -1,0 +1,42 @@
+name: Deploy package
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-to-npm:
+    runs-on: ubuntu-latest
+    environment: npm
+    concurrency: npm
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          version: "12.23.0"
+          working-directory: plugin
+
+      - name: Ensure package.json version matches release tag
+        working-directory: plugin
+        run: |
+          packageJsonVersion=$(jq .version package.json -r)
+
+          if [ "${packageJsonVersion}" != "${GITHUB_REF}" ]; then
+            echo "==============================================="
+            echo " Mismatch between package.json and release tag "
+            echo " --------------------------------------------- "
+            echo " package.json: ${packageJsonVersion}           "
+            echo " GITHUB_REF:   ${GITHUB_REF}                   "
+            echo "==============================================="
+            exit 1
+          fi
+
+      - name: Stage a release
+        working-directory: plugin
+        run: pnpm stage publish --access public

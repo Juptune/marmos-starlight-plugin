@@ -1,0 +1,31 @@
+name: Pull Request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          version: "12.23.0"
+          working-directory: plugin
+
+      - name: Build plugin
+        working-directory: plugin
+        run: pnpm tsc --strict
+
+      - name: Install dependencies for dogfood
+        working-directory: dogfood
+        run: pnpm i
+
+      - name: Build dogfood
+        working-directory: dogfood
+        run: pnpm build
