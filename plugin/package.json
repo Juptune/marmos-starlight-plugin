@@ -10,6 +10,13 @@
     "build": "tsc",
     "watch": "tsc --watch"
   },
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "author": "Bradley Chatha",
   "license": "ISC",
   "devEngines": {
