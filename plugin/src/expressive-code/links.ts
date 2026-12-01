@@ -8,9 +8,22 @@ export const configSchema = zod.strictObject({
 
 type LinksConfig = zod.infer<typeof configSchema>
 
-export function processLinks(line: ExpressiveCodeLine, config: LinksConfig, start: number, end: number) {
+export function processLinks(
+  line: ExpressiveCodeLine, 
+  config: LinksConfig, 
+  start: number, 
+  end: number,
+  baseUrl: string
+) {
+  // If the href is relative, then we need to attach the baseUrl onto it
+  let href: string
+  if(URL.parse(config.href))
+    href = config.href
+  else
+    href = `${baseUrl}${config.href}`
+
   line.addAnnotation(new LinkAnnotation({
-    href: config.href,
+    href,
     inlineRange: {
       columnStart: start,
       columnEnd: end,

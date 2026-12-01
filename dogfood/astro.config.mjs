@@ -3,7 +3,10 @@ import { defineConfig } from 'astro/config';
 import { pluginMarmosExpressiveCode } from 'marmos-starlight-plugin'
 import starlight from '@astrojs/starlight';
 
+const baseUrl = '/test'
+
 export default defineConfig({
+	base: baseUrl,
 	integrations: [
 		starlight({
 			title: 'My Docs',
@@ -16,7 +19,7 @@ export default defineConfig({
 				},
 			],
 			expressiveCode: {
-				plugins: [pluginMarmosExpressiveCode()]
+				plugins: [pluginMarmosExpressiveCode({ baseUrl })]
 			}
 		}),
 	],

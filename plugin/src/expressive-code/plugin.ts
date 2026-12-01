@@ -2,7 +2,7 @@ import { definePlugin, type ExpressiveCodePlugin } from '@expressive-code/core'
 import { extractMetadataFromLine } from './config.js'
 import { processLinks } from './links.js'
 
-export function pluginMarmosExpressiveCode(): ExpressiveCodePlugin {
+export function pluginMarmosExpressiveCode({ baseUrl }: { baseUrl: string }): ExpressiveCodePlugin {
   return definePlugin({
     name: 'juptune-marmos-ec',
     hooks: {
@@ -16,7 +16,7 @@ export function pluginMarmosExpressiveCode(): ExpressiveCodePlugin {
           /**** Call each processor that was enabled ****/
           for(const md of metadata) {
             if(md.metadata.links) 
-              processLinks(line, md.metadata.links, md.start, md.end)
+              processLinks(line, md.metadata.links, md.start, md.end, baseUrl)
           }
         }
       }
