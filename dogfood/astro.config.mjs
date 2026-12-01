@@ -3,9 +3,10 @@ import { defineConfig } from 'astro/config';
 import { pluginMarmosExpressiveCode } from 'marmos-starlight-plugin'
 import starlight from '@astrojs/starlight';
 
-const baseUrl = '/test'
+const baseUrl = '/marmos-starlight-plugin'
 
 export default defineConfig({
+	site: 'https://juptune.github.io/',
 	base: baseUrl,
 	integrations: [
 		starlight({
