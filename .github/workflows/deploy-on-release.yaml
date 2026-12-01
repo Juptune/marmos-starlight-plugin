@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   deploy-to-npm:
@@ -16,16 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/setup@v3.2.0
-        with:
-          runtime: node@26
-          version: "12.23.0"
-          working-directory: plugin
-
       - name: Ensure package.json version matches release tag
         working-directory: plugin
         run: |
-          packageJsonVersion=$(jq .version package.json -r)
+          packageJsonVersion="refs/tags/$(jq .version package.json -r)"
 
           if [ "${packageJsonVersion}" != "${GITHUB_REF}" ]; then
             echo "==============================================="
@@ -36,6 +31,16 @@ jobs:
             echo "==============================================="
             exit 1
           fi
+
+      - uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          version: "12.23.0"
+          working-directory: plugin
+
+      - name: Build
+        working-directory: plugin
+        run: pnpm build
 
       - name: Stage a release
         working-directory: plugin
